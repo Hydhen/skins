@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New themes and acceptance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6fa77004542ae41ec2d2b47104c51b1d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="glass" data-mode="{{mode}}" data-accent="{{accent}}" data-density="{{density}}" data-intensity="{{intensity}}" style="min-height: 1054px; padding: 44px clamp(16px, 3.4vw, 48px) 48px; display: flex; flex-direction: column; gap: 34px">
+<header style="display: flex; flex-direction: column; gap: 8px; max-width: 820px"><h1 style="font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; color: var(--ui-title)">The model for the next theme</h1><p style="font-size: 16px; line-height: 1.5; color: var(--ui-dim)">Glass is one set of values. Another look keeps the component file and the token names, and replaces the values.</p></header><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">What a theme must provide</h2></div><div class="ui-panel"><div class="ui-table-wrap"><table class="ui-table ui-table--prose"><thead><tr><th scope="col" style="width: 18%">Group</th><th scope="col" style="width: 46%">Tokens</th><th scope="col" style="width: 36%">What they control</th></tr></thead><tbody>
+<tr><th scope="row">Identity</th><td><code class="ui-mono">--ui-accent-rgb, --ui-accent-tint-rgb, --ui-accent-ink</code></td><td>Everything tinted derives from these three</td></tr>
+<tr><th scope="row">Page and text</th><td><code class="ui-mono">--ui-bg, --ui-text, --ui-title, --ui-dim</code></td><td>Ground and reading contrast</td></tr>
+<tr><th scope="row">Status</th><td><code class="ui-mono">--ui-success-rgb, --ui-warn-rgb, --ui-danger-rgb, --ui-info-rgb, --ui-neutral-rgb, --ui-sev-*</code></td><td>Labels, alerts, severity</td></tr>
+<tr><th scope="row">Surfaces</th><td><code class="ui-mono">--ui-panel-*, --ui-card-*, --ui-node-selected-*, --ui-float-*, --ui-scrim</code></td><td>Fill, edge, shadow and radius of each level</td></tr>
+<tr><th scope="row">Small parts</th><td><code class="ui-mono">--ui-chip-*, --ui-pill-*, --ui-primary-*</code></td><td>Buttons, chips, tags, linked names</td></tr>
+<tr><th scope="row">Flat parts</th><td><code class="ui-mono">--ui-control-*, --ui-inset-fill, --ui-divider, --ui-hover, --ui-select-*</code></td><td>Fields, rows, wells</td></tr>
+<tr><th scope="row">Corners</th><td><code class="ui-mono">--ui-panel-radius, --ui-card-radius, --ui-float-radius, --ui-r-*</code></td><td>Set all to 0 for a square look</td></tr>
+<tr><th scope="row">Type and motion</th><td><code class="ui-mono">--ui-font, --ui-mono, --ui-w-*, --ui-fs-*, --ui-fast, --ui-base, --ui-ease</code></td><td>Two families, four weights, two durations</td></tr>
+<tr><th scope="row">Density</th><td><code class="ui-mono">--ui-row, --ui-head, --ui-control, --ui-chip, --ui-pad, --ui-gap</code></td><td>Heights and spacing</td></tr>
+</tbody></table></div></div></section><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 34px 48px; align-items: start"><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">Shape of a theme file</h2><p class="ui-dim">Edges are always gradients and glares are always images, even when a theme wants a plain line. That is what lets the components stay shared.</p></div><pre class="ui-code">themes/
+  glass.tokens.css        values, this theme
+  &lt;next&gt;.tokens.css       same names, other values
+ui.components.css         shared, never edited per theme
+
+[data-theme="&lt;next&gt;"] {
+  --ui-bg: ...;
+  --ui-panel-fill: ...;
+  --ui-panel-glare: linear-gradient(transparent, transparent);
+  --ui-panel-edge:  linear-gradient(#000, #000);
+  --ui-panel-shadow: 6px 6px 0 #000;
+  --ui-card-blur: none;
+}</pre></section><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">Acceptance checklist</h2><p class="ui-dim">The same list closes a reskin and a new theme.</p></div><div class="ui-panel" style="padding: 18px; display: flex; flex-direction: column; gap: 11px"><label class="ui-check"><input type="checkbox">Every screen in the inventory has been opened in the new theme</label><label class="ui-check"><input type="checkbox">All four panel corners are visible at 1440 px wide</label><label class="ui-check"><input type="checkbox">Text reaches 4.5:1 in dark and in light</label><label class="ui-check"><input type="checkbox">Every control shows focus with the keyboard alone</label><label class="ui-check"><input type="checkbox">No state depends on colour alone</label><label class="ui-check"><input type="checkbox">Ready, empty, loading and failed exist for each view</label><label class="ui-check"><input type="checkbox">Nothing is clipped at 390 px wide or with long names</label><label class="ui-check"><input type="checkbox">Reduced motion and reduced transparency still look finished</label><label class="ui-check"><input type="checkbox">Tests pass, and only visual snapshots changed</label></div></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "options": ["dark", "light"], "default": "dark", "section": "Glass settings"}, "accent": {"editor": "enum", "options": ["sky", "violet", "rose", "amber", "mint"], "default": "sky", "section": "Glass settings"}, "density": {"editor": "enum", "options": ["compact", "default", "comfortable"], "default": "default", "section": "Glass settings"}, "intensity": {"editor": "enum", "options": ["subtle", "balanced", "strong"], "default": "balanced", "section": "Glass settings"}, "$preview": {"width": 1440, "height": 1054}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    const p = this.props, s = this.state, set = (o) => () => this.setState(o);
+    return { mode: p.mode ?? 'dark', accent: p.accent ?? 'sky', density: p.density ?? 'default', intensity: p.intensity ?? 'balanced',  };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mapping tables</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6fa77004542ae41ec2d2b47104c51b1d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="glass" data-mode="{{mode}}" data-accent="{{accent}}" data-density="{{density}}" data-intensity="{{intensity}}" style="min-height: 1485px; padding: 44px clamp(16px, 3.4vw, 48px) 48px; display: flex; flex-direction: column; gap: 34px">
+<header style="display: flex; flex-direction: column; gap: 8px; max-width: 820px"><h1 style="font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; color: var(--ui-title)">From what exists to what replaces it</h1><p style="font-size: 16px; line-height: 1.5; color: var(--ui-dim)">Look up the role a part plays, not the name it has in the old code.</p></header><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 34px 28px; align-items: start"><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">By role</h2></div><div class="ui-panel"><div class="ui-table-wrap"><table class="ui-table ui-table--prose"><thead><tr><th scope="col" style="width: 26%">You find</th><th scope="col" style="width: 30%">Use</th><th scope="col" style="width: 44%">Notes</th></tr></thead><tbody>
+<tr><th scope="row">App shell, page wrapper</th><td><code class="ui-mono">data-theme on the root</code></td><td>Sets page colour, type and tokens</td></tr>
+<tr><th scope="row">Sidebar, column, main pane</th><td><code class="ui-mono">.ui-panel</code></td><td>Remove its old border and shadow</td></tr>
+<tr><th scope="row">Box, tile, widget in a pane</th><td><code class="ui-mono">.ui-card</code></td><td>If it already sits in a card, use a heading instead</td></tr>
+<tr><th scope="row">Table, data grid</th><td><code class="ui-mono">.ui-table</code></td><td>Style the library cells through tokens if you cannot add classes</td></tr>
+<tr><th scope="row">Listbox, feed, inbox</th><td><code class="ui-mono">.ui-list &gt; .ui-item</code></td><td>aria-current marks the selection</td></tr>
+<tr><th scope="row">Submit, call to action</th><td><code class="ui-mono">.ui-btn--primary</code></td><td>One per view</td></tr>
+<tr><th scope="row">Default, outline, secondary button</th><td><code class="ui-mono">.ui-btn</code></td><td>Outline and secondary merge into one</td></tr>
+<tr><th scope="row">Link button, subtle button</th><td><code class="ui-mono">.ui-btn--ghost</code></td><td>For dismissals and toolbars</td></tr>
+<tr><th scope="row">Toggle group, view switch</th><td><code class="ui-mono">.ui-seg</code></td><td>Use .ui-tabs when it heads a panel</td></tr>
+<tr><th scope="row">Pill showing state</th><td><code class="ui-mono">.ui-status.is-*</code></td><td>Keep the word</td></tr>
+<tr><th scope="row">Pill showing category</th><td><code class="ui-mono">.ui-tag</code></td><td>Read-only, mono</td></tr>
+<tr><th scope="row">Pill that filters</th><td><code class="ui-mono">.ui-chip</code></td><td>A real button with aria-pressed</td></tr>
+<tr><th scope="row">Name that opens a record</th><td><code class="ui-mono">.ui-pill</code></td><td>Accent, truncates</td></tr>
+<tr><th scope="row">Modal, sheet, drawer</th><td><code class="ui-mono">.ui-scrim &gt; .ui-float</code></td><td>Keep the focus trap you have</td></tr>
+<tr><th scope="row">Snackbar, notification</th><td><code class="ui-mono">.ui-toast</code></td><td>With Undo where possible</td></tr>
+<tr><th scope="row">Banner, callout</th><td><code class="ui-mono">.ui-alert.is-*</code></td><td>Cause first, then the way out</td></tr>
+</tbody></table></div></div></section><div style="display: flex; flex-direction: column; gap: 34px"><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">From earlier versions</h2></div><div class="ui-panel"><div class="ui-table-wrap"><table class="ui-table ui-table--prose"><thead><tr><th scope="col" style="width: 44%">Older name</th><th scope="col" style="width: 56%">Now</th></tr></thead><tbody>
+<tr><th scope="row"><code class="ui-mono">.glass-panel, .glass</code></th><td><code class="ui-mono">.ui-panel</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.glass-card, .card2</code></th><td><code class="ui-mono">.ui-card</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.glass-node</code></th><td><code class="ui-mono">.ui-node</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.graph-link</code></th><td><code class="ui-mono">.ui-edge</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.pill (manager link)</code></th><td><code class="ui-mono">.ui-pill</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.pill (dialog chip)</code></th><td><code class="ui-mono">.ui-chip</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.chip (ticket status)</code></th><td><code class="ui-mono">.ui-status</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.chip (filter)</code></th><td><code class="ui-mono">.ui-chip</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.sq, .ibtn</code></th><td><code class="ui-mono">.ui-btn--icon</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.lift</code></th><td><code class="ui-mono">.ui-input</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.it, .it-sel</code></th><td><code class="ui-mono">.ui-item, [aria-current]</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.tab, .tab-on</code></th><td><code class="ui-mono">.ui-seg, [aria-pressed]</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">.gh, .sec, .exp</code></th><td><code class="ui-mono">.ui-group</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">--accent</code></th><td><code class="ui-mono">--ui-accent-rgb</code></td></tr>
+<tr><th scope="row"><code class="ui-mono">--panel-edge</code></th><td><code class="ui-mono">--ui-panel-edge</code></td></tr>
+</tbody></table></div></div></section></div></div><section style="display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 3px; max-width: 760px"><h2 style="font-size: 20px; font-weight: 600; color: var(--ui-title)">Design decisions</h2><p class="ui-dim">What changed from the two earlier versions, and what was kept.</p></div><div class="ui-panel"><div class="ui-table-wrap"><table class="ui-table ui-table--prose"><thead><tr><th scope="col" style="width: 26%">Where they differ</th><th scope="col" style="width: 20%">Version A</th><th scope="col" style="width: 26%">Version B</th><th scope="col" style="width: 28%">Kept here</th></tr></thead><tbody>
+<tr><th scope="row">Top line on panels</th><td>Removed</td><td>Inner highlight, 14%</td><td>Removed, no double border</td></tr>
+<tr><th scope="row">Panel corners</th><td>Floor at 22%</td><td>Fade to 0, faint hint back</td><td>Floor at 22%</td></tr>
+<tr><th scope="row">Section labels</th><td>Sentence case</td><td>Uppercase, spaced</td><td>Sentence case</td></tr>
+<tr><th scope="row">Item radius</th><td>10</td><td>15</td><td>10</td></tr>
+<tr><th scope="row">Dialog, scrim, form cards</th><td>Not drawn</td><td>Drawn</td><td>Taken from version B</td></tr>
+<tr><th scope="row">Segmented control, pin, timer</th><td>Theme switch only</td><td>Drawn</td><td>Taken from version B</td></tr>
+<tr><th scope="row">Severity colours</th><td>Open point</td><td>Not covered</td><td>Added, with rank bars</td></tr>
+<tr><th scope="row">Smallest text</th><td>10 px</td><td>11 px</td><td>11 px</td></tr>
+</tbody></table></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "options": ["dark", "light"], "default": "dark", "section": "Glass settings"}, "accent": {"editor": "enum", "options": ["sky", "violet", "rose", "amber", "mint"], "default": "sky", "section": "Glass settings"}, "density": {"editor": "enum", "options": ["compact", "default", "comfortable"], "default": "default", "section": "Glass settings"}, "intensity": {"editor": "enum", "options": ["subtle", "balanced", "strong"], "default": "balanced", "section": "Glass settings"}, "$preview": {"width": 1440, "height": 1485}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    const p = this.props, s = this.state, set = (o) => () => this.setState(o);
+    return { mode: p.mode ?? 'dark', accent: p.accent ?? 'sky', density: p.density ?? 'default', intensity: p.intensity ?? 'balanced',  };
+  }
+}
+</script>
+</body>
+</html>

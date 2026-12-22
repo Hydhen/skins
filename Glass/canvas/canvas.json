@@ -1,0 +1,245 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T18:20:00Z"
+ },
+ "title": "Glass design bible",
+ "launch": {
+  "view": "canvas",
+  "page": "start"
+ },
+ "pages": [
+  {
+   "id": "start",
+   "name": "1 Start here"
+  },
+  {
+   "id": "foundations",
+   "name": "2 Foundations"
+  },
+  {
+   "id": "components",
+   "name": "3 Components"
+  },
+  {
+   "id": "screens",
+   "name": "4 Use cases"
+  },
+  {
+   "id": "agents",
+   "name": "5 Agent protocol"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 774,
+   "title": "Configurator",
+   "page": "start",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Surfaces.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1328,
+   "title": "Surfaces and depth",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Colour.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1363,
+   "title": "Colour and accents",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "TypeDensity.dc.html": {
+   "x": 0,
+   "y": 1483,
+   "w": 1440,
+   "h": 1100,
+   "title": "Type, space and density",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Configurations.dc.html": {
+   "x": 1520,
+   "y": 1483,
+   "w": 1440,
+   "h": 1205,
+   "title": "Modes and intensity",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Actions.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 757,
+   "title": "Actions and small glass",
+   "page": "components",
+   "expand": "fill"
+  },
+  "Fields.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 869,
+   "title": "Fields and forms",
+   "page": "components",
+   "expand": "fill"
+  },
+  "Navigation.dc.html": {
+   "x": 0,
+   "y": 989,
+   "w": 1440,
+   "h": 679,
+   "title": "Navigation",
+   "page": "components",
+   "expand": "fill"
+  },
+  "Data.dc.html": {
+   "x": 1520,
+   "y": 989,
+   "w": 1440,
+   "h": 1019,
+   "title": "Data",
+   "page": "components",
+   "expand": "fill"
+  },
+  "Feedback.dc.html": {
+   "x": 0,
+   "y": 2128,
+   "w": 1440,
+   "h": 929,
+   "title": "Feedback and overlays",
+   "page": "components",
+   "expand": "fill"
+  },
+  "AgentParts.dc.html": {
+   "x": 1520,
+   "y": 2128,
+   "w": 1440,
+   "h": 744,
+   "title": "Agents and conversation",
+   "page": "components",
+   "expand": "fill"
+  },
+  "UsePeople.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 617,
+   "title": "People directory: dark, sky, default",
+   "page": "screens",
+   "expand": "fill"
+  },
+  "UseReviews.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 548,
+   "title": "Review queue: dark, sky, compact",
+   "page": "screens",
+   "expand": "fill"
+  },
+  "UseAdmin.dc.html": {
+   "x": 0,
+   "y": 737,
+   "w": 1440,
+   "h": 669,
+   "title": "Global options: light, violet, comfortable",
+   "page": "screens",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UseVault.dc.html": {
+   "x": 1520,
+   "y": 737,
+   "w": 1440,
+   "h": 601,
+   "title": "Token vault: dark, amber, default",
+   "page": "screens",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UseAgents.dc.html": {
+   "x": 0,
+   "y": 1526,
+   "w": 1440,
+   "h": 559,
+   "title": "Team and agents: dark, violet, strong",
+   "page": "screens",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UseTickets.dc.html": {
+   "x": 1520,
+   "y": 1526,
+   "w": 1440,
+   "h": 574,
+   "title": "Ticket explorer: light, sky, default",
+   "page": "screens",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgentReskin.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1339,
+   "title": "Reskin protocol",
+   "page": "agents",
+   "expand": "fill"
+  },
+  "AgentMapping.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1485,
+   "title": "Mapping tables",
+   "page": "agents",
+   "expand": "fill"
+  },
+  "AgentNewTheme.dc.html": {
+   "x": 0,
+   "y": 1605,
+   "w": 1440,
+   "h": 1054,
+   "title": "New themes and acceptance",
+   "page": "agents",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Surfaces.dc.html",
+  "Colour.dc.html",
+  "TypeDensity.dc.html",
+  "Configurations.dc.html",
+  "Actions.dc.html",
+  "Fields.dc.html",
+  "Navigation.dc.html",
+  "Data.dc.html",
+  "Feedback.dc.html",
+  "AgentParts.dc.html",
+  "UsePeople.dc.html",
+  "UseReviews.dc.html",
+  "UseAdmin.dc.html",
+  "UseVault.dc.html",
+  "UseAgents.dc.html",
+  "UseTickets.dc.html",
+  "AgentReskin.dc.html",
+  "AgentMapping.dc.html",
+  "AgentNewTheme.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

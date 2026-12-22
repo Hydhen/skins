@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glass configurator</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6fa77004542ae41ec2d2b47104c51b1d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="glass" data-mode="{{mode}}" data-accent="{{accent}}" data-density="{{density}}" data-intensity="{{intensity}}" style="min-height: 774px; padding: 40px clamp(16px, 3.4vw, 48px) 48px; display: flex; flex-direction: column; gap: 28px">
+  <header style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+      <h1 style="font-size: 52px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; color: var(--ui-title)">Glass, as a system</h1>
+      <p style="font-size: 17px; line-height: 1.5; color: var(--ui-dim)">Thin, lit glass on a flat page. Two levels of depth, one accent, hairline structure. Change the four settings below: every component follows, because each one reads tokens only.</p>
+    </div>
+    <code class="ui-code" style="flex: 0 1 430px; white-space: pre-wrap">&lt;html data-theme="glass"
+  data-mode="<b style="color: var(--ui-accent-text)">{{mode}}</b>" data-accent="<b style="color: var(--ui-accent-text)">{{accent}}</b>"
+  data-density="<b style="color: var(--ui-accent-text)">{{density}}</b>"
+  data-intensity="<b style="color: var(--ui-accent-text)">{{intensity}}</b>"&gt;</code>
+  </header>
+
+  <section aria-label="Settings" style="display: flex; flex-wrap: wrap; gap: 18px 36px">
+    <sc-for list="{{axes}}" as="axis" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 7px">
+        <span class="ui-label">{{axis.label}}</span>
+        <div class="ui-seg" role="group" aria-label="{{axis.label}}">
+          <sc-for list="{{axis.options}}" as="o" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <main style="display: flex; flex-wrap: wrap; gap: var(--ui-gap); align-items: flex-start">
+    <section class="ui-panel" style="flex: 5 1 520px">
+      <div class="ui-tabs" role="tablist" aria-label="Sources"><button class="ui-tab" role="tab" aria-selected="true">Connections</button><button class="ui-tab" role="tab" aria-selected="false">History</button></div>
+      <div style="padding: 12px var(--ui-pad); display: flex; flex-wrap: wrap; gap: 8px">
+        <label class="ui-input-wrap" style="flex: 1 1 200px"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="ui-input" type="search" aria-label="Search connections" placeholder="Search connections"></label>
+        <button type="button" class="ui-btn">Filter</button>
+        <button type="button" class="ui-btn ui-btn--primary">Add connection</button>
+      </div>
+      <div style="padding: 0 var(--ui-pad) 12px; display: flex; flex-wrap: wrap; gap: 6px"><button type="button" class="ui-chip" aria-pressed="true">Active <span class="ui-mono">4</span></button><button type="button" class="ui-chip" aria-pressed="false">Expiring <span class="ui-mono">1</span></button><button type="button" class="ui-chip" aria-pressed="false">Mine <span class="ui-mono">3</span></button></div>
+      <table class="ui-table">
+        <thead><tr><th scope="col" style="width: 34%">Name</th><th scope="col" style="width: 18%">Provider</th><th scope="col" style="width: 24%">Owner</th><th scope="col" style="width: 24%">State</th></tr></thead>
+        <tbody>
+          <tr aria-selected="true"><th scope="row">Production sync</th><td><span class="ui-tag">AZURE</span></td><td><a class="ui-pill" href="#owner">Charlie Martin</a></td><td><span class="ui-status is-success">Healthy</span></td></tr>
+          <tr><th scope="row">Staging sync</th><td><span class="ui-tag">GCP</span></td><td><a class="ui-pill" href="#owner">Robin Martin</a></td><td><span class="ui-status is-success">Healthy</span></td></tr>
+          <tr><th scope="row">Billing export</th><td><span class="ui-tag">GCP</span></td><td><a class="ui-pill" href="#owner">Sam Martin</a></td><td><span class="ui-status is-warn">Expires soon</span></td></tr>
+          <tr><th scope="row">Legacy directory</th><td><span class="ui-tag">AZURE</span></td><td><a class="ui-pill" href="#owner">Alex Martin</a></td><td><span class="ui-status is-danger">Failed</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ui-panel" style="flex: 3 1 340px">
+      <header class="ui-panel-head"><h2 class="ui-h2">Production sync</h2><span class="ui-status is-success ui-push">Healthy</span></header>
+      <div class="ui-panel-body">
+        <div class="ui-card">
+          <div class="ui-row"><span class="ui-avatar ui-avatar--lg" style="--c: var(--ui-av-3)">CM</span><div><h3 class="ui-h2">Charlie Martin</h3><p class="ui-dim ui-small">Owner, Security</p></div></div>
+          <dl class="ui-kv"><dt>Provider</dt><dd>Azure</dd><dt>Last run</dt><dd>Today, 12:41</dd><dt>Schedule</dt><dd>Every hour</dd></dl>
+        </div>
+        <div class="ui-card">
+          <h3 class="ui-h2">Options</h3>
+          <label class="ui-check"><input type="checkbox" role="switch" checked>Run automatically</label>
+          <label class="ui-check"><input type="checkbox" checked>Notify me when a run fails</label>
+          <label class="ui-field"><span class="ui-label">Label</span><input class="ui-input" value="prod-sync-eu"></label>
+        </div>
+        <div class="ui-btns"><button type="button" class="ui-btn ui-btn--danger">Disconnect</button><button type="button" class="ui-btn ui-push">Run now</button></div>
+      </div>
+    </section>
+
+    <section style="flex: 2 1 230px; display: flex; flex-direction: column; gap: 22px; padding: 6px 4px">
+      <div style="display: flex; flex-direction: column; gap: 5px"><h2 class="ui-h2">Level 1, panel</h2><p class="ui-dim">Solid fill, lit edge. One per region of the screen. Never inside another panel.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 5px"><h2 class="ui-h2">Level 2, card</h2><p class="ui-dim">Translucent gloss and a lit ring. Groups related facts inside a panel.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 5px"><h2 class="ui-h2">Level 3, floating</h2><p class="ui-dim">Blurred glass over a scrim. Dialogs, menus and toasts only.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 5px"><h2 class="ui-h2">Flat parts</h2><p class="ui-dim">Fields, rows and dividers get no glare and no blur. They carry the data, so they stay quiet.</p></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["dark","light"],"default":"dark"},"accent":{"editor":"enum","options":["sky","violet","rose","amber","mint"],"default":"sky"},"density":{"editor":"enum","options":["compact","default","comfortable"],"default":"default"},"intensity":{"editor":"enum","options":["subtle","balanced","strong"],"default":"balanced"},"$preview":{"width":1440,"height":774}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    const sets = { mode: ['dark','light'], accent: ['sky','violet','rose','amber','mint'], density: ['compact','default','comfortable'], intensity: ['subtle','balanced','strong'] };
+    const base = { mode: 'dark', accent: 'sky', density: 'default', intensity: 'balanced' };
+    const cur = {};
+    Object.keys(sets).forEach((k) => { cur[k] = this.state[k] ?? this.props[k] ?? base[k]; });
+    const names = { mode: 'Mode', accent: 'Accent', density: 'Density', intensity: 'Intensity' };
+    const axes = Object.keys(sets).map((k) => ({ label: names[k], options: sets[k].map((v) => ({ name: v[0].toUpperCase() + v.slice(1), on: cur[k] === v ? 'true' : 'false', pick: () => this.setState({ [k]: v }) })) }));
+    return { ...cur, axes };
+  }
+}
+</script>
+</body>
+</html>

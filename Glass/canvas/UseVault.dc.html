@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token vault: dark, amber, default</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6fa77004542ae41ec2d2b47104c51b1d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="glass" data-mode="{{mode}}" data-accent="{{accent}}" data-density="{{density}}" data-intensity="{{intensity}}" style="min-height: 601px; padding: 16px; display: flex; flex-wrap: wrap; gap: var(--ui-gap); align-items: flex-start; position: relative">
+<aside class="ui-panel" style="flex: 1 1 212px; padding: 14px 10px; display: flex; flex-direction: column; gap: 14px"><b style="font: 500 15px var(--ui-mono); padding: 2px 8px; color: var(--ui-title)">Token vault</b><nav class="ui-nav" aria-label="Main"><a class="ui-nav-item" href="#tokens" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><span class="ui-truncate">Tokens</span><span class="ui-badge ui-push">5</span></a><a class="ui-nav-item" href="#access"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.6"/></svg><span class="ui-truncate">Access</span></a><a class="ui-nav-item" href="#rotation"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span class="ui-truncate">Rotation</span></a><a class="ui-nav-item" href="#access-log"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="ui-truncate">Access log</span></a></nav></aside><main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--ui-gap); align-items: flex-start">
+<div class="ui-alert is-warn" role="status" style="flex: 1 1 100%"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><div><b style="font-weight: 500">prod-deploy expires in 6 days.</b> <span class="ui-dim">3 pipelines use it. Rotating now keeps the old value alive for 24 hours.</span></div></div>
+<section class="ui-panel" style="flex: 6 1 540px"><header class="ui-panel-head"><h1 class="ui-h2">Tokens</h1><span class="ui-push"></span><button type="button" class="ui-btn " ><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New token</button></header><div class="ui-table-wrap"><table class="ui-table "><thead><tr><th scope="col" style="width: 27%">Token</th><th scope="col" style="width: 24%">Used by</th><th scope="col" style="width: 11%">Owner</th><th scope="col" style="width: 14%" class="is-num">Expires</th><th scope="col" style="width: 24%">State</th></tr></thead><tbody>
+<tr aria-selected="true"><th scope="row"><span class="ui-mono">prod-deploy</span></th><td>CI pipelines</td><td><span class="ui-avatar " style="--c: var(--ui-av-6)">SM</span></td><td class="is-num">6 days</td><td><span class="ui-status is-warn ">Expires soon</span></td></tr>
+<tr><th scope="row"><span class="ui-mono">billing-export</span></th><td>Finance job</td><td><span class="ui-avatar " style="--c: var(--ui-av-5)">EM</span></td><td class="is-num">48 days</td><td><span class="ui-status is-success ">Active</span></td></tr>
+<tr><th scope="row"><span class="ui-mono">staging-deploy</span></th><td>CI pipelines</td><td><span class="ui-avatar " style="--c: var(--ui-av-6)">SM</span></td><td class="is-num">81 days</td><td><span class="ui-status is-success ">Active</span></td></tr>
+<tr><th scope="row"><span class="ui-mono">partner-webhook</span></th><td>External partner</td><td><span class="ui-avatar " style="--c: var(--ui-av-3)">LB</span></td><td class="is-num">Never</td><td><span class="ui-status is-danger ">No expiry</span></td></tr>
+<tr><th scope="row"><span class="ui-mono">old-mobile-key</span></th><td>Unused since May</td><td><span class="ui-avatar " style="--c: var(--ui-av-2)">KM</span></td><td class="is-num">Expired</td><td><span class="ui-status is-neutral is-hollow">Expired</span></td></tr>
+</tbody></table></div></section>
+<section class="ui-panel" style="flex: 4 1 380px"><header class="ui-panel-head"><h2 class="ui-mono" style="font-size: 14px; font-weight: 500">prod-deploy</h2><span class="ui-status is-warn ui-push">Expires soon</span></header><div class="ui-panel-body">
+<div class="ui-card"><div class="ui-row"><h3 class="ui-h2">Value</h3><span class="ui-dim ui-small ui-push">{{valueNote}}</span></div><div class="ui-row"><code class="ui-inset ui-mono" style="flex: 1; min-width: 0; padding: 6px 11px; overflow-wrap: anywhere">{{value}}</code><button type="button" class="ui-btn ui-btn--icon" aria-label="{{revealLabel}}" aria-pressed="{{revealed}}" onClick="{{reveal}}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button><button type="button" class="ui-btn ui-btn--icon " aria-label="Copy value" ><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div></div>
+<div class="ui-card"><h3 class="ui-h2">Scope</h3><div class="ui-btns" style="gap: 6px"><span class="ui-tag">deploy:write</span><span class="ui-tag">registry:read</span></div><dl class="ui-kv"><dt>Owner</dt><dd><a class="ui-pill" href="#o">Sam Martin</a></dd><dt>Created</dt><dd>30 Sep</dd></dl></div>
+<div class="ui-card"><h3 class="ui-h2">Access log</h3><ol class="ui-timeline"><li>Read by <span class="ui-mono">deploy-main</span><div class="ui-mono ui-dim">Today, 12:41</div></li><li class="is-warn" style="padding-bottom: 0">Revealed by Sam Martin<div class="ui-mono ui-dim">Yesterday, 17:05</div></li></ol></div>
+<div class="ui-btns"><button type="button" class="ui-btn ui-btn--danger" onClick="{{ask}}">Revoke</button><span class="ui-push"></span><button type="button" class="ui-btn ui-btn--primary" >Rotate now</button></div></div></section></main>
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}"><div class="ui-scrim"><div class="ui-float ui-dialog" role="dialog" aria-modal="true" aria-label="Revoke prod-deploy"><header><h2 class="ui-h2">Revoke prod-deploy?</h2></header><div><p>3 pipelines stop deploying at once. This cannot be undone.</p><label class="ui-field"><span class="ui-label">Type prod-deploy to confirm</span><input class="ui-input ui-mono" value="{{typed}}" onChange="{{type}}"></label></div><footer><button type="button" class="ui-btn ui-btn--ghost ui-push" onClick="{{cancel}}">Cancel</button><button type="button" class="ui-btn ui-btn--danger" disabled="{{locked}}" onClick="{{cancel}}">Revoke token</button></footer></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "options": ["dark", "light"], "default": "dark", "section": "Glass settings"}, "accent": {"editor": "enum", "options": ["sky", "violet", "rose", "amber", "mint"], "default": "amber", "section": "Glass settings"}, "density": {"editor": "enum", "options": ["compact", "default", "comfortable"], "default": "default", "section": "Glass settings"}, "intensity": {"editor": "enum", "options": ["subtle", "balanced", "strong"], "default": "balanced", "section": "Glass settings"}, "$preview": {"width": 1440, "height": 601}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {show: false, confirm: false, typed: ''}; }
+  renderVals() {
+    const p = this.props, s = this.state, set = (o) => () => this.setState(o);
+    return { mode: p.mode ?? 'dark', accent: p.accent ?? 'amber', density: p.density ?? 'default', intensity: p.intensity ?? 'balanced', value: s.show ? 'SAMPLE-VALUE-NOT-A-REAL-TOKEN' : '\u2022'.repeat(22), valueNote: s.show ? 'Visible. Logged as a reveal.' : 'Hidden', revealed: s.show ? 'true' : 'false', revealLabel: s.show ? 'Hide value' : 'Reveal value', reveal: set({ show: !s.show }), confirm: s.confirm, ask: set({ confirm: true, typed: '' }), cancel: set({ confirm: false, typed: '' }), typed: s.typed, type: (e) => this.setState({ typed: e.target.value }), locked: s.typed !== 'prod-deploy' };
+  }
+}
+</script>
+</body>
+</html>

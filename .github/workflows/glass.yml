@@ -1,0 +1,25 @@
+name: Glass checks
+on:
+  push:
+    branches: [main]
+    paths: ['Glass/**', '.github/workflows/glass.yml']
+  pull_request:
+    paths: ['Glass/**', '.github/workflows/glass.yml']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Glass
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/audit.py css
+      - run: python3 scripts/audit.py --tokens css/glass.tokens.css
+      - run: python3 scripts/audit.py --tokens css/_template.tokens.css
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 tools/build.py --check

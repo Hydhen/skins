@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global options: light, violet, comfortable</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/6fa77004542ae41ec2d2b47104c51b1d">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="glass" data-mode="{{mode}}" data-accent="{{accent}}" data-density="{{density}}" data-intensity="{{intensity}}" style="min-height: 669px; padding: 16px; display: flex; flex-wrap: wrap; gap: var(--ui-gap); align-items: flex-start">
+<aside class="ui-panel" style="flex: 1 1 212px; padding: 14px 10px; display: flex; flex-direction: column; gap: 14px"><b style="font: 500 15px var(--ui-mono); padding: 2px 8px; color: var(--ui-title)">Admin</b><nav class="ui-nav" aria-label="Main"><a class="ui-nav-item" href="#general"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span class="ui-truncate">General</span></a><a class="ui-nav-item" href="#sign-in" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="ui-truncate">Sign-in</span></a><a class="ui-nav-item" href="#notifications"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="ui-truncate">Notifications</span></a><a class="ui-nav-item" href="#storage"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8"/></svg><span class="ui-truncate">Storage</span></a><a class="ui-nav-item" href="#audit-log"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="ui-truncate">Audit log</span></a></nav></aside><main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--ui-gap); align-items: flex-start; padding-bottom: 8px">
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; padding: 8px 4px"><div style="display: flex; flex-direction: column; gap: 5px"><nav class="ui-crumbs" aria-label="Breadcrumb"><a href="#s">Global options</a><span aria-hidden="true">/</span><span aria-current="page">Sign-in and access</span></nav><h1 class="ui-h1">Sign-in and access</h1></div><label class="ui-input-wrap ui-push" style="flex: 0 1 300px"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="ui-input" type="search" aria-label="Find a setting" placeholder="Find a setting in 148"></label></div>
+<section class="ui-panel" style="flex: 5 1 540px"><header class="ui-panel-head"><h2 class="ui-h2">Sessions</h2><button type="button" class="ui-chip ui-push" aria-pressed="false">Only changed <span class="ui-mono">2</span></button></header><div class="ui-panel-body" style="gap: 0">
+<div class="ui-formrow"><div><div class="ui-row ui-row--wrap" style="gap: 2px 8px"><b style="font-weight: 500">Session length</b><span class="ui-badge">Changed from default</span></div><p class="ui-dim ui-small">People sign in again after this delay.</p></div><div><select class="ui-input" aria-label="Session length"><option>8 hours</option><option>24 hours</option></select></div></div>
+<div class="ui-formrow"><div><div class="ui-row ui-row--wrap" style="gap: 2px 8px"><b style="font-weight: 500">Idle timeout</b></div><p class="ui-dim ui-small">Ends the session when nothing happens.</p></div><div><div class="ui-row"><input class="ui-input" type="number" value="30" aria-label="Idle timeout in minutes" style="max-width: 110px"><span class="ui-dim">minutes</span></div></div></div>
+<div class="ui-formrow"><div><div class="ui-row ui-row--wrap" style="gap: 2px 8px"><b style="font-weight: 500">Require MFA</b></div><p class="ui-dim ui-small">Applies at the next sign-in, for everyone.</p></div><div><label class="ui-check"><input type="checkbox" role="switch" checked="{{mfaOn}}" onChange="{{toggleMfa}}">Required</label></div></div>
+<div class="ui-formrow"><div><div class="ui-row ui-row--wrap" style="gap: 2px 8px"><b style="font-weight: 500">Allowed networks</b><span class="ui-badge">Changed from default</span></div><p class="ui-dim ui-small">One CIDR range per line.</p></div><div><textarea class="ui-input ui-mono" rows="3" aria-label="Allowed networks" aria-invalid="true">10.0.0.0/8&#10;192.168.0.0/33</textarea><p class="ui-hint is-danger" style="margin-top: 5px">Line 2: the prefix must be 0 to 32.</p></div></div>
+<div class="ui-formrow"><div><div class="ui-row ui-row--wrap" style="gap: 2px 8px"><b style="font-weight: 500">Who can invite</b></div><p class="ui-dim ui-small">Applies to new invitations.</p></div><div><div style="display: flex; flex-direction: column; gap: 8px"><label class="ui-check"><input type="radio" name="inv" checked>Only admins</label><label class="ui-check"><input type="radio" name="inv">Admins and managers</label></div></div></div>
+</div></section>
+<div style="flex: 3 1 300px; min-width: 0; display: flex; flex-direction: column; gap: var(--ui-gap)"><section class="ui-panel" style=""><header class="ui-panel-head"><h2 class="ui-h2">Identity provider</h2></header><div class="ui-panel-body"><div class="ui-card " style=""><div class="ui-row"><b class="ui-h2">Azure directory</b><span class="ui-status is-success ui-push">Connected</span></div><dl class="ui-kv"><dt>Tenant</dt><dd>example.com</dd><dt>Last sync</dt><dd>Today, 12:41</dd></dl></div><button type="button" class="ui-btn " >Test the connection</button></div></section>
+<section class="ui-panel" style=""><header class="ui-panel-head"><h2 class="ui-h2">Danger zone</h2></header><div class="ui-panel-body"><p class="ui-dim">Signs out all 20 people now. Unsaved work in open tabs is lost.</p><div><button type="button" class="ui-btn ui-btn--danger" >End all sessions</button></div></div></section></div>
+<sc-if value="{{dirty}}" hint-placeholder-val="{{ true }}"><div class="ui-float ui-toast" role="status" style="flex: 1 1 100%"><span><b style="font-weight: 600">{{count}}</b> <span class="ui-dim">1 error to fix before saving</span></span><span class="ui-btns ui-push"><button type="button" class="ui-btn ui-btn--ghost" onClick="{{discard}}">Discard</button><button type="button" class="ui-btn " >Review changes</button><button type="button" class="ui-btn ui-btn--primary" disabled>Save</button></span></div></sc-if></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "options": ["dark", "light"], "default": "light", "section": "Glass settings"}, "accent": {"editor": "enum", "options": ["sky", "violet", "rose", "amber", "mint"], "default": "violet", "section": "Glass settings"}, "density": {"editor": "enum", "options": ["compact", "default", "comfortable"], "default": "comfortable", "section": "Glass settings"}, "intensity": {"editor": "enum", "options": ["subtle", "balanced", "strong"], "default": "balanced", "section": "Glass settings"}, "$preview": {"width": 1440, "height": 669}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {mfa: true, n: 2, dirty: true}; }
+  renderVals() {
+    const p = this.props, s = this.state, set = (o) => () => this.setState(o);
+    return { mode: p.mode ?? 'light', accent: p.accent ?? 'violet', density: p.density ?? 'comfortable', intensity: p.intensity ?? 'balanced', mfaOn: s.mfa, toggleMfa: () => this.setState({ mfa: !s.mfa, dirty: true, n: s.mfa ? 3 : 2 }), dirty: s.dirty, count: (s.n === 3 ? '3' : '2') + ' unsaved changes', discard: set({ mfa: true, n: 2, dirty: false }) };
+  }
+}
+</script>
+</body>
+</html>

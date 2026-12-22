@@ -1,0 +1,44 @@
+/* TEMPLATE · a plain, working theme. Copy, rename the selector, change the values, keep every name.
+   Images stay images: a flat colour in a glare, gloss, edge or fill slot is linear-gradient(c, c). */
+[data-theme="template"] {
+  color-scheme: light;
+  /* inputs */
+  --ui-accent-rgb: 20 70 200; --ui-accent-tint-rgb: 14 52 160; --ui-accent-ink: #FFFFFF; --ui-line: 20 20 24;
+  /* page and text */
+  --ui-bg: #F2F2EF; --ui-text: #1A1A1E; --ui-title: #101013; --ui-dim: #55555E;
+  --ui-accent: rgb(var(--ui-accent-rgb)); --ui-accent-text: rgb(var(--ui-accent-tint-rgb));
+  /* status */
+  --ui-success-rgb: 10 100 60; --ui-warn-rgb: 125 75 0; --ui-danger-rgb: 175 25 40; --ui-info-rgb: 20 70 200; --ui-neutral-rgb: 80 80 90;
+  --ui-sev-critical-rgb: 175 25 40; --ui-sev-high-rgb: 155 60 0; --ui-sev-medium-rgb: 115 84 0; --ui-sev-low-rgb: 80 80 90;
+  --ui-av-1: #0A6B4E; --ui-av-2: #0A5C9C; --ui-av-3: #A3246A; --ui-av-4: #8A4B00; --ui-av-5: #6439B8; --ui-av-6: #0B6577;
+  /* panel */
+  --ui-panel-fill: #FFFFFF; --ui-panel-radius: 4px; --ui-panel-glare: linear-gradient(#0000, #0000);
+  --ui-panel-edge: linear-gradient(rgb(var(--ui-line) / .8), rgb(var(--ui-line) / .8)); --ui-panel-shadow: 0 0 #0000;
+  /* card and node */
+  --ui-card-radius: 3px; --ui-card-glare: linear-gradient(#0000, #0000); --ui-card-gloss: linear-gradient(#FAFAF8, #FAFAF8);
+  --ui-card-edge: linear-gradient(rgb(var(--ui-line) / .3), rgb(var(--ui-line) / .3)); --ui-card-shadow: 0 0 #0000; --ui-card-blur: none;
+  --ui-node-selected-fill: linear-gradient(rgb(var(--ui-accent-rgb) / .12), rgb(var(--ui-accent-rgb) / .12));
+  --ui-node-selected-edge: linear-gradient(var(--ui-accent), var(--ui-accent)); --ui-node-selected-shadow: 0 0 #0000; --ui-link-glow: none;
+  /* floating */
+  --ui-float-fill: #FFFFFF; --ui-float-radius: 6px; --ui-float-blur: none; --ui-float-shadow: 0 12px 32px rgb(0 0 0 / .25);
+  --ui-scrim: rgb(20 20 24 / .5); --ui-scrim-blur: none;
+  /* small parts */
+  --ui-chip-fill: linear-gradient(#FFFFFF, #FFFFFF); --ui-chip-fill-hover: linear-gradient(#E9E9E4, #E9E9E4);
+  --ui-chip-border: rgb(var(--ui-line) / .6); --ui-chip-top: rgb(var(--ui-line) / .6); --ui-chip-shadow: 0 0 #0000;
+  --ui-pill-fill: linear-gradient(rgb(var(--ui-accent-rgb) / .1), rgb(var(--ui-accent-rgb) / .1));
+  --ui-pill-border: rgb(var(--ui-accent-rgb) / .6); --ui-pill-top: rgb(var(--ui-accent-rgb) / .6);
+  --ui-primary-fill: linear-gradient(var(--ui-accent), var(--ui-accent)); --ui-primary-shadow: 0 0 #0000;
+  /* flat parts */
+  --ui-control-fill: #FFFFFF; --ui-control-border: rgb(var(--ui-line) / .6); --ui-control-inner: 0 0 #0000; --ui-control-mark: rgb(var(--ui-line) / .7);
+  --ui-inset-fill: rgb(var(--ui-line) / .05); --ui-divider: rgb(var(--ui-line) / .25); --ui-divider-row: rgb(var(--ui-line) / .14); --ui-hover: rgb(var(--ui-line) / .06);
+  --ui-select-fill: linear-gradient(rgb(var(--ui-accent-rgb) / .12), rgb(var(--ui-accent-rgb) / .12)); --ui-select-ring: inset 0 0 0 1px rgb(var(--ui-accent-rgb) / .6);
+  --ui-tab-glow: linear-gradient(#0000, #0000); --ui-focus: var(--ui-accent); --ui-hairline: 1px;
+  --ui-r-control: 3px; --ui-r-row: 3px; --ui-r-tag: 2px; --ui-r-pill: 3px; --ui-r-float-s: 4px; --ui-r-corner: 0px;
+  /* type, density, motion */
+  --ui-font: system-ui, sans-serif; --ui-mono: ui-monospace, Menlo, monospace;
+  --ui-w-body: 400; --ui-w-ui: 400; --ui-w-active: 600; --ui-w-title: 700;
+  --ui-fs: 14px; --ui-fs-s: 12px; --ui-fs-xs: 11px; --ui-fs-title: 14px; --ui-fs-h1: 22px;
+  --ui-row: 38px; --ui-head: 40px; --ui-thead: 30px; --ui-control: 32px; --ui-chip: 24px; --ui-node: 50px; --ui-nav: 34px; --ui-pad: 18px; --ui-gap: 14px; --ui-stack: 12px;
+  --ui-fast: 120ms; --ui-base: 200ms; --ui-ease: ease-out;
+}
+@media (pointer: coarse) { [data-theme="template"] { --ui-control: 44px; --ui-row: 48px; --ui-nav: 44px; --ui-chip: 44px; --ui-head: 48px; } }

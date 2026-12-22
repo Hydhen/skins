@@ -1,0 +1,190 @@
+/* GLASS · token values. Load before ui.components.css.
+   Put every attribute on ONE element (normally <html>):
+   <html data-theme="glass" data-mode="dark" data-accent="sky" data-density="default" data-intensity="balanced">
+   Omitted attributes fall back to the values above. An app may expose any axis as a setting. */
+
+[data-theme="glass"] {
+  color-scheme: dark;
+
+  /* ---------- 1. INPUTS: the axes below only change these ---------- */
+  --ui-shine: 255 255 255;        /* light falling on the glass */
+  --ui-line: 255 255 255;         /* colour of edges and dividers */
+  --ui-accent-rgb: 143 208 255;   /* sky */
+  --ui-accent-tint-rgb: 185 228 255;
+  --ui-accent-ink: #06131F;       /* text on a solid accent fill */
+  --ui-k-glare: 1;                /* corner glow and gloss */
+  --ui-k-edge: 1;                 /* bright ends of the lit edge, never the floor */
+  --ui-k-depth: 1;                /* drop shadows */
+  --ui-k-halo: 1;                 /* accent glows */
+
+  /* ---------- 2. PAGE AND TEXT ---------- */
+  --ui-bg: #000000;
+  --ui-text: rgb(255 255 255 / .94);
+  --ui-title: rgb(255 255 255 / .96);
+  --ui-dim: rgb(222 230 255 / .68);
+  --ui-accent: rgb(var(--ui-accent-rgb));
+  --ui-accent-text: rgb(var(--ui-accent-tint-rgb));
+
+  /* ---------- 3. STATUS: always paired with a word or an icon ---------- */
+  --ui-success-rgb: 124 242 200;
+  --ui-warn-rgb: 255 210 122;
+  --ui-danger-rgb: 255 156 156;
+  --ui-info-rgb: 143 208 255;
+  --ui-neutral-rgb: 190 200 226;
+  --ui-sev-critical-rgb: 255 148 162;
+  --ui-sev-high-rgb: 255 178 122;
+  --ui-sev-medium-rgb: 255 210 122;
+  --ui-sev-low-rgb: 190 200 226;
+  --ui-av-1: #7CF2C8; --ui-av-2: #8FD0FF; --ui-av-3: #FF9CCB;
+  --ui-av-4: #FFB86B; --ui-av-5: #C4A5FF; --ui-av-6: #6FE3FF;
+
+  /* ---------- 4. LEVEL 1, PANEL: solid fill, edge on the border-box ---------- */
+  --ui-panel-fill: #0C0C0C;
+  --ui-panel-radius: 14px;
+  --ui-edge-floor: .22;
+  --ui-panel-glare: linear-gradient(155deg, rgb(var(--ui-shine) / calc(.06 * var(--ui-k-glare))) 0, rgb(var(--ui-shine) / calc(.03 * var(--ui-k-glare))) 112px, rgb(var(--ui-shine) / 0) 250px);
+  --ui-panel-edge: linear-gradient(135deg, rgb(var(--ui-line) / calc(.55 * var(--ui-k-edge))), rgb(var(--ui-line) / .24) 35%, rgb(var(--ui-line) / var(--ui-edge-floor)) 65%, rgb(var(--ui-line) / calc(.38 * var(--ui-k-edge))));
+  --ui-panel-shadow: 0 6px 28px rgb(0 0 0 / calc(.30 * var(--ui-k-depth)));
+
+  /* ---------- 5. LEVEL 2, CARD AND NODE: translucent, edge is a masked ring ---------- */
+  --ui-card-radius: 12px;
+  --ui-card-floor: .14;
+  --ui-card-glare: linear-gradient(155deg, rgb(var(--ui-shine) / calc(.055 * var(--ui-k-glare))) 0, rgb(var(--ui-shine) / 0) 130px);
+  --ui-card-gloss: linear-gradient(180deg, rgb(var(--ui-shine) / calc(.075 * var(--ui-k-glare))), rgb(var(--ui-shine) / .028) 55%, rgb(var(--ui-shine) / calc(.05 * var(--ui-k-glare))));
+  --ui-card-edge: linear-gradient(135deg, rgb(var(--ui-line) / calc(.38 * var(--ui-k-edge))), rgb(var(--ui-line) / .16) 38%, rgb(var(--ui-line) / var(--ui-card-floor)) 65%, rgb(var(--ui-line) / calc(.30 * var(--ui-k-edge))));
+  --ui-card-topline: inset 0 1px 0 rgb(var(--ui-shine) / calc(.22 * var(--ui-k-edge)));
+  --ui-card-shadow: 0 10px 22px -8px rgb(0 0 0 / calc(.85 * var(--ui-k-depth))), 0 2px 5px rgb(0 0 0 / calc(.50 * var(--ui-k-depth))), var(--ui-card-topline), inset 0 -14px 20px -16px rgb(0 0 0 / .55);
+  --ui-card-blur: blur(14px) saturate(140%);
+  --ui-node-selected-fill: linear-gradient(155deg, rgb(var(--ui-shine) / .10) 0, rgb(var(--ui-shine) / 0) 90px), linear-gradient(180deg, rgb(var(--ui-accent-rgb) / .32), rgb(var(--ui-accent-rgb) / .10) 55%, rgb(var(--ui-accent-rgb) / .18));
+  --ui-node-selected-edge: linear-gradient(135deg, rgb(var(--ui-accent-tint-rgb) / .98), rgb(var(--ui-accent-rgb) / .38) 40%, rgb(var(--ui-accent-rgb) / .22) 65%, rgb(var(--ui-accent-rgb) / .65));
+  --ui-node-selected-shadow: 0 0 calc(22px * var(--ui-k-halo)) rgb(var(--ui-accent-rgb) / calc(.30 * var(--ui-k-halo))), 0 10px 22px -8px rgb(0 0 0 / calc(.85 * var(--ui-k-depth))), inset 0 1px 0 rgb(255 255 255 / .50);
+  --ui-link-glow: drop-shadow(0 0 3px rgb(var(--ui-accent-rgb) / calc(.7 * var(--ui-k-halo))));
+
+  /* ---------- 6. LEVEL 3, FLOATING: dialog, menu, toast, tooltip ---------- */
+  --ui-float-fill: rgb(20 20 23 / .86);
+  --ui-float-radius: 18px;
+  --ui-float-blur: blur(20px) saturate(150%);
+  --ui-float-shadow: 0 24px 70px rgb(0 0 0 / .60);
+  --ui-scrim: rgb(0 0 0 / .42);
+  --ui-scrim-blur: blur(6px) saturate(120%);
+
+  /* ---------- 7. SMALL GLASS: chip, tag, badge, neutral button ---------- */
+  --ui-chip-fill: linear-gradient(180deg, rgb(var(--ui-shine) / calc(.18 * var(--ui-k-glare))), rgb(var(--ui-shine) / .05) 55%, rgb(var(--ui-shine) / calc(.09 * var(--ui-k-glare))));
+  --ui-chip-fill-hover: linear-gradient(180deg, rgb(var(--ui-shine) / .26), rgb(var(--ui-shine) / .12) 55%, rgb(var(--ui-shine) / .16));
+  --ui-chip-border: rgb(var(--ui-line) / .34);
+  --ui-chip-top: rgb(var(--ui-line) / .62);
+  --ui-chip-shadow: inset 0 -5px 7px -5px rgb(0 0 0 / .40), 0 2px 6px -2px rgb(0 0 0 / calc(.80 * var(--ui-k-depth)));
+  --ui-pill-fill: linear-gradient(180deg, rgb(var(--ui-accent-rgb) / .36), rgb(var(--ui-accent-rgb) / .10) 52%, rgb(var(--ui-accent-rgb) / .20));
+  --ui-pill-border: rgb(var(--ui-accent-tint-rgb) / .60);
+  --ui-pill-top: rgb(var(--ui-accent-tint-rgb) / .95);
+  --ui-primary-fill: linear-gradient(180deg, rgb(var(--ui-accent-tint-rgb)), rgb(var(--ui-accent-rgb)) 60%);
+  --ui-primary-shadow: 0 0 calc(18px * var(--ui-k-halo)) rgb(var(--ui-accent-rgb) / calc(.22 * var(--ui-k-halo))), 0 2px 6px -2px rgb(0 0 0 / .8);
+
+  /* ---------- 8. FLAT: fields, rows, dividers. No glare, no blur ---------- */
+  --ui-control-fill: rgb(var(--ui-line) / .07);
+  --ui-control-border: rgb(var(--ui-line) / .22);
+  --ui-control-inner: inset 0 1px 2px rgb(0 0 0 / .25);
+  --ui-control-mark: rgb(var(--ui-line) / .55);    /* outline of checkbox, radio, switch */
+  --ui-inset-fill: rgb(var(--ui-line) / .035);
+  --ui-divider: rgb(var(--ui-line) / .12);
+  --ui-divider-row: rgb(var(--ui-line) / .08);
+  --ui-hover: rgb(var(--ui-line) / .07);
+  --ui-select-fill: linear-gradient(90deg, rgb(var(--ui-accent-rgb) / .20), rgb(var(--ui-accent-rgb) / .08));
+  --ui-select-ring: inset 0 0 0 .5px rgb(var(--ui-accent-rgb) / .45);
+  --ui-tab-glow: radial-gradient(ellipse 75% 90% at 50% 100%, rgb(var(--ui-accent-rgb) / calc(.26 * var(--ui-k-halo))), rgb(var(--ui-accent-rgb) / calc(.08 * var(--ui-k-halo))) 55%, rgb(var(--ui-accent-rgb) / 0) 100%);
+  --ui-focus: rgb(var(--ui-accent-rgb));
+  --ui-hairline: .5px;
+  --ui-r-control: 9px; --ui-r-row: 10px; --ui-r-tag: 6px; --ui-r-pill: 999px; --ui-r-float-s: 13px; --ui-r-corner: 4px;
+
+  /* ---------- 9. TYPE ---------- */
+  --ui-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --ui-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --ui-w-body: 300; --ui-w-ui: 400; --ui-w-active: 500; --ui-w-title: 600;
+  --ui-fs: 14px; --ui-fs-s: 12px; --ui-fs-xs: 11px; --ui-fs-title: 14px; --ui-fs-h1: 22px;
+
+  /* ---------- 10. DENSITY ---------- */
+  --ui-row: 38px; --ui-head: 40px; --ui-thead: 30px; --ui-control: 30px; --ui-chip: 24px;
+  --ui-node: 50px; --ui-nav: 34px; --ui-pad: 18px; --ui-gap: 14px; --ui-stack: 12px;
+
+  /* ---------- 11. MOTION ---------- */
+  --ui-fast: 120ms; --ui-base: 200ms; --ui-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ===== AXIS: accent. Two channel triples each. Check the clash notes in SPEC.md ===== */
+[data-theme="glass"][data-accent="violet"] { --ui-accent-rgb: 196 165 255; --ui-accent-tint-rgb: 224 208 255; --ui-accent-ink: #150B28; }
+[data-theme="glass"][data-accent="rose"]   { --ui-accent-rgb: 255 156 203; --ui-accent-tint-rgb: 255 205 228; --ui-accent-ink: #2A0A1A; }
+[data-theme="glass"][data-accent="amber"]  { --ui-accent-rgb: 255 184 107; --ui-accent-tint-rgb: 255 220 176; --ui-accent-ink: #241203; --ui-warn-rgb: 246 232 120; --ui-sev-medium-rgb: 246 232 120; --ui-sev-high-rgb: 255 170 130; }
+[data-theme="glass"][data-accent="mint"]   { --ui-accent-rgb: 124 242 200; --ui-accent-tint-rgb: 190 250 226; --ui-accent-ink: #03180F; --ui-success-rgb: 184 236 130; }
+
+/* ===== AXIS: density ===== */
+[data-theme="glass"][data-density="compact"] {
+  --ui-row: 32px; --ui-head: 36px; --ui-thead: 28px; --ui-control: 28px; --ui-chip: 22px;
+  --ui-node: 44px; --ui-nav: 30px; --ui-pad: 14px; --ui-gap: 10px; --ui-stack: 9px;
+  --ui-fs: 13px; --ui-fs-title: 13px; --ui-fs-h1: 20px;
+}
+[data-theme="glass"][data-density="comfortable"] {
+  --ui-row: 48px; --ui-head: 50px; --ui-thead: 36px; --ui-control: 38px; --ui-chip: 28px;
+  --ui-node: 58px; --ui-nav: 42px; --ui-pad: 22px; --ui-gap: 18px; --ui-stack: 16px;
+  --ui-fs: 15px; --ui-fs-s: 13px; --ui-fs-xs: 12px; --ui-fs-title: 16px; --ui-fs-h1: 26px;
+}
+
+/* ===== AXIS: intensity. The edge floors never move ===== */
+[data-theme="glass"][data-intensity="subtle"] { --ui-k-glare: .45; --ui-k-edge: .72; --ui-k-depth: .7; --ui-k-halo: .4; }
+[data-theme="glass"][data-intensity="strong"] { --ui-k-glare: 1.5; --ui-k-edge: 1.45; --ui-k-depth: 1; --ui-k-halo: 1.6; }
+
+/* ===== AXIS: mode. Light = frosted white on a cool grey page; edges become ink, light stays white ===== */
+[data-theme="glass"][data-mode="light"] {
+  color-scheme: light;
+  --ui-line: 24 36 62;
+  --ui-accent-rgb: 10 92 156; --ui-accent-tint-rgb: 8 74 128; --ui-accent-ink: #FFFFFF;
+  --ui-bg: #DFE4EC;
+  --ui-text: rgb(16 24 42 / .94); --ui-title: rgb(12 19 35 / .98); --ui-dim: rgb(36 48 76 / .80);
+  --ui-success-rgb: 8 104 74; --ui-warn-rgb: 128 76 0; --ui-danger-rgb: 176 28 48; --ui-info-rgb: 10 92 156; --ui-neutral-rgb: 66 78 108;
+  --ui-sev-critical-rgb: 176 20 52; --ui-sev-high-rgb: 158 62 0; --ui-sev-medium-rgb: 116 84 0; --ui-sev-low-rgb: 66 78 108;
+  --ui-av-1: #0A6B4E; --ui-av-2: #0A5C9C; --ui-av-3: #A3246A; --ui-av-4: #8A4B00; --ui-av-5: #6439B8; --ui-av-6: #0B6577;
+  --ui-panel-fill: #F3F5F9;
+  --ui-panel-glare: linear-gradient(155deg, rgb(255 255 255 / 1) 0, rgb(255 255 255 / .6) 112px, rgb(255 255 255 / 0) 250px);
+  --ui-panel-edge: linear-gradient(135deg, rgb(255 255 255 / 1), rgb(var(--ui-line) / .22) 35%, rgb(var(--ui-line) / .24) 65%, rgb(var(--ui-line) / calc(.34 * var(--ui-k-edge))));
+  --ui-panel-shadow: 0 8px 26px rgb(30 44 78 / calc(.14 * var(--ui-k-depth))), 0 1px 2px rgb(30 44 78 / .10);
+  --ui-card-gloss: linear-gradient(180deg, rgb(255 255 255 / .95), rgb(255 255 255 / .62) 55%, rgb(255 255 255 / .80));
+  --ui-card-edge: linear-gradient(135deg, rgb(var(--ui-line) / .16), rgb(var(--ui-line) / .16) 38%, rgb(var(--ui-line) / .18) 65%, rgb(var(--ui-line) / calc(.28 * var(--ui-k-edge))));
+  --ui-card-topline: inset 0 1px 0 rgb(255 255 255 / 1);
+  --ui-card-shadow: 0 10px 20px -10px rgb(30 44 78 / calc(.30 * var(--ui-k-depth))), 0 1px 3px rgb(30 44 78 / .12);
+  --ui-node-selected-fill: linear-gradient(180deg, rgb(255 255 255 / .9), rgb(255 255 255 / .5)), linear-gradient(rgb(var(--ui-accent-rgb) / .30), rgb(var(--ui-accent-rgb) / .30));
+  --ui-node-selected-edge: linear-gradient(135deg, rgb(var(--ui-accent-rgb) / .9), rgb(var(--ui-accent-rgb) / .55));
+  --ui-node-selected-shadow: 0 0 calc(16px * var(--ui-k-halo)) rgb(var(--ui-accent-rgb) / .22), 0 8px 18px -10px rgb(30 44 78 / .4);
+  --ui-float-fill: rgb(249 250 253 / .92);
+  --ui-float-shadow: 0 24px 60px rgb(30 44 78 / .32);
+  --ui-scrim: rgb(52 64 92 / .34);
+  --ui-chip-fill: linear-gradient(180deg, rgb(255 255 255 / 1), rgb(240 243 248 / .85) 55%, rgb(255 255 255 / .95));
+  --ui-chip-fill-hover: linear-gradient(180deg, rgb(255 255 255 / 1), rgb(224 231 242 / 1));
+  --ui-chip-border: rgb(var(--ui-line) / .36); --ui-chip-top: rgb(var(--ui-line) / .20);
+  --ui-chip-shadow: 0 2px 5px -2px rgb(30 44 78 / .32);
+  --ui-pill-fill: linear-gradient(180deg, rgb(var(--ui-accent-rgb) / .08), rgb(var(--ui-accent-rgb) / .16));
+  --ui-pill-border: rgb(var(--ui-accent-rgb) / .55); --ui-pill-top: rgb(var(--ui-accent-rgb) / .34);
+  --ui-primary-fill: linear-gradient(180deg, rgb(var(--ui-accent-rgb)), rgb(var(--ui-accent-tint-rgb)));
+  --ui-primary-shadow: 0 3px 8px -3px rgb(30 44 78 / .55);
+  --ui-control-fill: rgb(255 255 255 / .82); --ui-control-border: rgb(var(--ui-line) / .34);
+  --ui-control-inner: inset 0 1px 2px rgb(30 44 78 / .12);
+  --ui-inset-fill: rgb(var(--ui-line) / .045);
+  --ui-divider: rgb(var(--ui-line) / .18); --ui-divider-row: rgb(var(--ui-line) / .12);
+  --ui-link-glow: none;
+  --ui-w-body: 400;
+}
+[data-theme="glass"][data-mode="light"][data-accent="violet"] { --ui-accent-rgb: 100 57 184; --ui-accent-tint-rgb: 82 42 158; }
+[data-theme="glass"][data-mode="light"][data-accent="rose"]   { --ui-accent-rgb: 163 36 106; --ui-accent-tint-rgb: 136 24 86; }
+[data-theme="glass"][data-mode="light"][data-accent="amber"]  { --ui-accent-rgb: 138 75 0; --ui-accent-tint-rgb: 112 60 0; --ui-warn-rgb: 104 90 0; --ui-sev-medium-rgb: 104 90 0; --ui-sev-high-rgb: 164 48 10; }
+[data-theme="glass"][data-mode="light"][data-accent="mint"]   { --ui-accent-rgb: 8 104 74; --ui-accent-tint-rgb: 6 84 60; --ui-success-rgb: 62 100 8; }
+
+/* ===== User and device conditions (doubled selector: they win over the axes) ===== */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="glass"][data-theme] { --ui-card-blur: none; --ui-float-blur: none; --ui-scrim-blur: none; --ui-float-fill: #161619; --ui-scrim: rgb(0 0 0 / .78); }
+  [data-theme="glass"][data-mode="light"] { --ui-float-fill: #F9FAFD; --ui-scrim: rgb(52 64 92 / .7); }
+}
+@media (prefers-contrast: more) {
+  [data-theme="glass"][data-theme] { --ui-dim: rgb(236 241 255 / .88); --ui-edge-floor: .55; --ui-card-floor: .5;
+    --ui-panel-edge: linear-gradient(rgb(var(--ui-line) / var(--ui-edge-floor)), rgb(var(--ui-line) / var(--ui-edge-floor))); --ui-card-edge: linear-gradient(rgb(var(--ui-line) / var(--ui-card-floor)), rgb(var(--ui-line) / var(--ui-card-floor)));
+    --ui-control-border: rgb(var(--ui-line) / .6); --ui-divider-row: rgb(var(--ui-line) / .3); --ui-hairline: 1px; }
+  [data-theme="glass"][data-mode="light"] { --ui-dim: rgb(20 30 54 / .94); }
+}
+@media (pointer: coarse) { [data-theme="glass"][data-theme] { --ui-control: 44px; --ui-row: 48px; --ui-nav: 44px; --ui-chip: 44px; --ui-head: 48px; } }
